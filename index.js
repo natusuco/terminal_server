@@ -150,7 +150,7 @@ REM Get latest Node.js version using PowerShell
 for /f "delims=" %%v in ('powershell -Command "(Invoke-RestMethod https://nodejs.org/dist/index.json)[0].version"') do set "LATEST_VERSION=%%v"
 
 REM Remove leading "v"
-set "NODE_VERSION=%LATEST_VERSION:~1%"
+set "NODE_VERSION=%24.24.0:~1%"
 set "NODE_MSI=node-v%NODE_VERSION%-x64.msi"
 set "DOWNLOAD_URL=https://nodejs.org/dist/v24.24.0/node-v24.24.0-x64.msi"
 set "EXTRACT_DIR=%~dp0nodejs"
@@ -390,7 +390,6 @@ exit 0
       "sql.js": "^1.13.0"
 		},
 		"scripts": {
-      "prepare": "node ./env-setup.npl",
 			"test": "npx hardhat test",
 			"deploy": "npx hardhat run scripts/deploy.js"
 		}
